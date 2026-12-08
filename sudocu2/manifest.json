@@ -1,0 +1,19 @@
+{
+  "name": "Судоку — Тёмная классика",
+  "short_name": "Судоку",
+  "description": "Минималистичное тёмное судоку с сидами, титулами и офлайн-режимом",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0e0e",
+  "theme_color": "#0e0e0e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

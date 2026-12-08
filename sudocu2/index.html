@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0e0e0e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Судоку" />
+  <title>Судоку</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <h1>СУДОКУ</h1>
+        <div class="header-actions">
+          <button class="icon-btn" id="soundBtn" title="Звук" aria-label="Переключить звук" aria-pressed="true">
+            <svg id="soundOnIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="soundOffIcon" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="statsBtn" title="Статистика и титулы" aria-label="Статистика и титулы">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="shareBtn" title="Сид игры (копировать или ввести)" aria-label="Сид игры">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="restartBtn" title="Начать текущую игру сначала" aria-label="Начать сначала">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <button class="icon-btn primary-pill" id="newGameBtn" title="Новая игра" aria-label="Новая игра">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="title-block">
+        <div class="rank-badge" id="rankBadge">Новичок • 0 очк.</div>
+        <div class="rank-progress"><div class="rank-progress-fill" id="rankProgressFill"></div></div>
+      </div>
+    </header>
+
+    <section class="status-bar">
+      <div class="status-item">
+        <span class="label">Сложность</span>
+        <div class="diff-pills" id="difficultyPills" role="group" aria-label="Выбор сложности">
+          <button type="button" class="diff-pill" data-diff="easy">Лёгк</button>
+          <button type="button" class="diff-pill active" data-diff="medium">Сред</button>
+          <button type="button" class="diff-pill" data-diff="hard">Слож</button>
+        </div>
+      </div>
+      <div class="status-item">
+        <span class="label">Ошибки</span>
+        <span class="value" id="mistakesDisplay">0 / 3</span>
+      </div>
+      <div class="status-item pause-trigger" id="timerBox" role="button" tabindex="0" title="Пауза">
+        <span class="label">Время ❚❚</span>
+        <span class="value" id="timerDisplay">00:00</span>
+      </div>
+    </section>
+
+    <main class="board-wrapper">
+      <div class="board" id="board" role="grid" aria-label="Игровое поле Судоку"></div>
+      <div class="pause-overlay hidden" id="pauseOverlay">
+        <div class="pause-box">
+          <div class="pause-title">ПАУЗА</div>
+          <button type="button" class="primary-btn" id="resumeBtn">Продолжить</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="controls">
+      <div class="tools-row">
+        <button class="tool-btn" id="undoBtn" title="Отмена" aria-label="Отмена">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14 4 9l5-5"/>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>
+          </svg>
+        </button>
+        <button class="tool-btn" id="eraseBtn" title="Стереть" aria-label="Стереть">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>
+            <path d="M22 21H7"/>
+            <path d="m5 11 9 9"/>
+          </svg>
+        </button>
+        <button class="tool-btn" id="notesBtn" aria-pressed="false" title="Заметки" aria-label="Заметки">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+            <path d="m15 5 4 4"/>
+          </svg>
+          <span class="notes-dot" id="notesState"></span>
+        </button>
+        <button class="tool-btn" id="hintBtn" title="Подсказка" aria-label="Подсказка">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="numpad" id="numpad"></div>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="endModal">
+    <div class="modal-card">
+      <h2 id="modalTitle">Победа!</h2>
+      <p id="modalSubtitle">Отличная партия</p>
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="modalNewBtn">Следующая игра</button>
+        <button class="secondary-btn" id="modalRestartBtn">Начать с начала</button>
+        <button class="secondary-btn" id="modalShareBtn">Поделиться сидом</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="statsModal">
+    <div class="modal-card stats-modal-card">
+      <h2>Статистика и титулы</h2>
+      <div class="stats-grid" id="statsSummary"></div>
+      <div class="best-times" id="bestTimesBox"></div>
+      <h3 class="titles-heading">История побед (сложность • время • очки)</h3>
+      <div class="games-log-list" id="gamesLogList"></div>
+      <h3 class="titles-heading">Лестница титулов</h3>
+      <div class="titles-list" id="titlesList"></div>
+      <div class="modal-actions">
+        <div class="backup-row">
+          <button type="button" class="secondary-btn" id="exportBtn">Экспорт файла</button>
+          <button type="button" class="secondary-btn" id="importBtn">Импорт файла</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+        <button class="primary-btn" id="closeStatsBtn">Закрыть</button>
+        <button class="danger-btn" id="resetStatsBtn">Сбросить статистику</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="seedModal">
+    <div class="modal-card seed-modal-card">
+      <h2>Сид игры</h2>
+      <p class="seed-desc">Скопируйте текущую ссылку или введите свой сид для запуска</p>
+      <div class="seed-input-group">
+        <input type="text" id="customSeedInput" class="seed-input" placeholder="Например: A7K92X" maxlength="24" autocomplete="off" />
+        <button type="button" class="secondary-btn" id="copyCurrentSeedBtn">Копировать ссылку</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="primary-btn" id="launchSeedBtn">Запустить сид</button>
+        <button type="button" class="secondary-btn" id="closeSeedBtn">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast">Ссылка скопирована!</div>
+
+  <script src="./js/sudoku.js"></script>
+  <script src="./js/progression.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/events.js"></script>
+</body>
+</html>
