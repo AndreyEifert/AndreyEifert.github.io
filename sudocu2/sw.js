@@ -1,13 +1,14 @@
-const CACHE_NAME = "sudoku-pwa-v2";
+const CACHE_NAME = "sudoku-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./manifest.json",
-  "./icon.svg",
   "./js/sudoku.js",
   "./js/progression.js",
-  "./js/main.js"
+  "./js/main.js",
+  "./js/events.js",
+  "./js/pwa.js"
 ];
 
 self.addEventListener("install", (event) => {

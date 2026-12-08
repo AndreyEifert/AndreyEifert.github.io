@@ -148,10 +148,12 @@
   }
 
   if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
-    window.addEventListener("load", () => {
-      const p = window.location.pathname;
-      const folder = p.endsWith("/") ? p : (p.split("/").pop().includes(".") ? p.replace(/[^/]*$/, "") : `${p}/`);
-      navigator.serviceWorker.register(`${folder}sw.js`).catch(() => {});
+    window.addEventListener("load", async () => {
+      try {
+        const scriptEl = document.querySelector('script[src$="events.js"]');
+        const swUrl = scriptEl ? new URL("../sw.js", scriptEl.src).href : "./sw.js";
+        await navigator.serviceWorker.register(swUrl);
+      } catch {}
     });
   }
 })();
