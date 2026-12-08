@@ -149,7 +149,9 @@
 
   if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      const p = window.location.pathname;
+      const folder = p.endsWith("/") ? p : (p.split("/").pop().includes(".") ? p.replace(/[^/]*$/, "") : `${p}/`);
+      navigator.serviceWorker.register(`${folder}sw.js`).catch(() => {});
     });
   }
 })();
