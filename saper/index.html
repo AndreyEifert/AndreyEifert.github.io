@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Сапёр</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <button id="btn-profile" class="profile-pill" aria-label="Рейтинг и титулы">
+        <span id="current-title-icon" class="title-icon"></span>
+        <span id="current-title-badge" class="title-badge">Новобранец полигона</span>
+        <span id="current-xp-label" class="xp-label">0 очк.</span>
+      </button>
+      <div class="top-actions">
+        <button id="btn-install" class="icon-btn hidden" title="Установить приложение" aria-label="Установить приложение">
+          <svg class="ui-svg" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </button>
+        <button id="btn-new-map" class="icon-btn" title="Новая карта" aria-label="Новая карта">
+          <svg class="ui-svg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="difficulty-bar" role="tablist" aria-label="Уровень сложности">
+      <button class="diff-btn active" data-diff="easy">Новичок</button>
+      <button class="diff-btn" data-diff="medium">Любитель</button>
+      <button class="diff-btn" data-diff="hard">Профи</button>
+      <button class="diff-btn" data-diff="expert">Эксперт</button>
+    </section>
+
+    <section class="hud-panel">
+      <div class="hud-box">
+        <span class="hud-label">МИНЫ</span>
+        <span id="mines-count" class="hud-value">010</span>
+      </div>
+      <button id="btn-reset" class="reset-btn" aria-label="Новая карта"></button>
+      <div class="hud-box">
+        <span class="hud-label">ВРЕМЯ</span>
+        <span id="timer-count" class="hud-value">000</span>
+      </div>
+    </section>
+
+    <main class="board-viewport">
+      <div id="board" class="board" role="grid" aria-label="Игровое поле"></div>
+    </main>
+
+    <footer class="bottom-controls">
+      <button id="mode-dig" class="mode-btn active" aria-pressed="true" aria-label="Копать">
+        <svg class="ui-svg" viewBox="0 0 24 24"><path d="M14.5 5.5 18.5 9.5M4 20l9.5-9.5M11 4c3.5 0 7.5 2.5 9 7m-7-7c-2.5 1.5-4 3.5-4.5 5.5"/></svg>
+      </button>
+      <button id="mode-flag" class="mode-btn" aria-pressed="false" aria-label="Флажок">
+        <svg class="ui-svg" viewBox="0 0 24 24"><path d="M6 21V4m0 0h11l-2 4.5L17 13H6"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <div id="result-toast" class="toast hidden" role="status">
+    <div class="toast-content">
+      <strong id="toast-title">Победа!</strong>
+      <p id="toast-desc">+150 очков рейтинга</p>
+    </div>
+    <button id="toast-again" class="toast-btn">Ещё раз</button>
+  </div>
+
+  <div id="modal-stats" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Рейтинг и Титулы</h2>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="titles">Титулы (20)</button>
+        <button class="tab-btn" data-tab="records">Рекорды</button>
+      </div>
+      <div id="tab-titles" class="tab-pane active">
+        <div class="rating-summary">
+          <div>
+            <span class="summary-label">Текущий титул</span>
+            <div id="modal-current-title" class="summary-title">Новобранец полигона</div>
+          </div>
+          <div class="summary-points">
+            <span id="modal-total-points">0</span>
+            <small>очков</small>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="title-progress-fill" class="progress-fill"></div></div>
+          <div id="title-next-hint" class="progress-hint">До следующего титула: 100 очков</div>
+        </div>
+        <ul id="titles-list" class="titles-list"></ul>
+      </div>
+      <div id="tab-records" class="tab-pane">
+        <div id="records-container" class="records-container"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-close-modal" class="modal-close-bottom">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
