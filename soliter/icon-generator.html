@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генератор PNG-иконок для Солитера</title>
+  <style>
+    body {
+      background: #333333;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      gap: 24px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      color: #f0c24b;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+    .card {
+      background: #3c3c3c;
+      border: 1px solid #666666;
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    canvas {
+      border-radius: 4px;
+      background: #262626;
+      max-width: 220px;
+      height: auto;
+    }
+    button {
+      background: #2e8b57;
+      color: #ffffff;
+      border: 1px solid #38a166;
+      border-radius: 4px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #38a166;
+    }
+  </style>
+</head>
+<body>
+  <h1>Иконки для Солитера (Canvas → PNG)</h1>
+  <div class="grid">
+    <div class="card">
+      <div><strong>192 × 192 px</strong></div>
+      <canvas id="c192" width="192" height="192"></canvas>
+      <button onclick="downloadIcon('c192', 'icon-192.png')">Скачать icon-192.png</button>
+    </div>
+    <div class="card">
+      <div><strong>512 × 512 px</strong></div>
+      <canvas id="c512" width="512" height="512"></canvas>
+      <button onclick="downloadIcon('c512', 'icon-512.png')">Скачать icon-512.png</button>
+    </div>
+  </div>
+
+  <script>
+    function drawSpadeIcon(canvas) {
+      const s = canvas.width;
+      const ctx = canvas.getContext("2d");
+
+      ctx.clearRect(0, 0, s, s);
+
+      // Фон
+      const rOuter = s * 0.16;
+      ctx.fillStyle = "#333333";
+      ctx.beginPath();
+      ctx.roundRect(0, 0, s, s, rOuter);
+      ctx.fill();
+
+      // Внутренняя рамка
+      const pad = s * 0.08;
+      ctx.fillStyle = "#3c3c3c";
+      ctx.strokeStyle = "#666666";
+      ctx.lineWidth = Math.max(2, s * 0.02);
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, s - pad * 2, s - pad * 2, rOuter * 0.7);
+      ctx.fill();
+      ctx.stroke();
+
+      // Золотая пика
+      const cx = s / 2;
+      const gold = "#f0c24b";
+      ctx.fillStyle = gold;
+
+      // Верхний острый лист
+      ctx.beginPath();
+      ctx.moveTo(cx, s * 0.21);
+      ctx.bezierCurveTo(cx + s * 0.06, s * 0.34, cx + s * 0.24, s * 0.43, cx + s * 0.24, s * 0.56);
+      ctx.arc(cx + s * 0.12, s * 0.56, s * 0.12, 0, Math.PI, false);
+      ctx.lineTo(cx, s * 0.58);
+      ctx.lineTo(cx - s * 0.0, s * 0.56);
+      ctx.arc(cx - s * 0.12, s * 0.56, s * 0.12, 0, Math.PI, false);
+      ctx.bezierCurveTo(cx - s * 0.24, s * 0.43, cx - s * 0.06, s * 0.34, cx, s * 0.21);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ножка пики
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.035, s * 0.57);
+      ctx.lineTo(cx + s * 0.035, s * 0.57);
+      ctx.lineTo(cx + s * 0.10, s * 0.78);
+      ctx.lineTo(cx - s * 0.10, s * 0.78);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function downloadIcon(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    drawSpadeIcon(document.getElementById("c192"));
+    drawSpadeIcon(document.getElementById("c512"));
+  </script>
+</body>
+</html>
